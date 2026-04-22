@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATBA Exam Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0f13;
+    --surface: #17171f;
+    --surface2: #1e1e2a;
+    --border: #2a2a3a;
+    --accent: #6ee7b7;
+    --accent2: #818cf8;
+    --accent3: #fbbf24;
+    --accent4: #f87171;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --mono: 'Space Mono', monospace;
+    --body: 'DM Sans', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    font-size: 15px;
+    line-height: 1.7;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .container { max-width: 860px; margin: 0 auto; }
+
+  /* HEADER */
+  .header {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2.5rem 2rem;
+    margin-bottom: 2.5rem;
+    background: var(--surface);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(110,231,183,0.12), transparent 70%);
+    border-radius: 50%;
+  }
+  .exam-tag {
+    display: inline-block;
+    background: rgba(110,231,183,0.15);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding: 4px 12px;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(110,231,183,0.3);
+  }
+  .header h1 {
+    font-family: var(--mono);
+    font-size: 2rem;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+  .header p { color: var(--muted); font-size: 14px; }
+  .meta-row {
+    display: flex; gap: 1.5rem; margin-top: 1.2rem; flex-wrap: wrap;
+  }
+  .meta-item {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px; color: var(--muted);
+  }
+  .meta-item span { color: var(--text); font-weight: 500; }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 2rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .section-header {
+    display: flex; align-items: center; gap: 12px;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+  }
+  .section-number {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 8px;
+    flex-shrink: 0;
+  }
+  .section-header h2 { font-size: 1rem; font-weight: 600; color: #fff; }
+  .section-body { padding: 1.5rem; }
+
+  /* TOPIC CARDS */
+  .topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+  .topic-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem;
+    transition: border-color 0.2s;
+  }
+  .topic-card:hover { border-color: var(--accent2); }
+  .topic-card h3 { font-size: 13px; font-weight: 600; color: #fff; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 8px; }
+  .topic-card p { font-size: 13px; color: var(--muted); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .dot-green { background: var(--accent); }
+  .dot-purple { background: var(--accent2); }
+  .dot-yellow { background: var(--accent3); }
+  .dot-red { background: var(--accent4); }
+
+  /* CODE BLOCK */
+  .code-block {
+    background: #0a0a10;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.2rem 1.4rem;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 1rem 0;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .c-kw { color: #818cf8; }
+  .c-fn { color: #6ee7b7; }
+  .c-str { color: #fbbf24; }
+  .c-num { color: #f87171; }
+  .c-cm { color: #4a5568; font-style: italic; }
+  .c-var { color: #e2e8f0; }
+  .c-op { color: #94a3b8; }
+
+  /* TRACE PROBLEMS */
+  .trace-list { display: flex; flex-direction: column; gap: 1.2rem; }
+  .trace-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .trace-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.7rem 1.2rem;
+    background: rgba(255,255,255,0.03);
+    border-bottom: 1px solid var(--border);
+  }
+  .trace-num { font-family: var(--mono); font-size: 12px; color: var(--accent2); }
+  .badge {
+    font-size: 11px; padding: 2px 10px; border-radius: 20px; font-weight: 500;
+  }
+  .badge-error { background: rgba(248,113,113,0.15); color: var(--accent4); border: 1px solid rgba(248,113,113,0.3); }
+  .badge-output { background: rgba(110,231,183,0.12); color: var(--accent); border: 1px solid rgba(110,231,183,0.25); }
+  .badge-loop { background: rgba(251,191,36,0.12); color: var(--accent3); border: 1px solid rgba(251,191,36,0.25); }
+  .trace-body { padding: 1rem 1.2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 560px) { .trace-body { grid-template-columns: 1fr; } }
+  .trace-section label { font-size: 11px; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 6px; }
+  .answer-box {
+    background: rgba(110,231,183,0.07);
+    border: 1px solid rgba(110,231,183,0.2);
+    border-radius: 6px;
+    padding: 0.7rem 1rem;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+  }
+  .error-box {
+    background: rgba(248,113,113,0.07);
+    border: 1px solid rgba(248,113,113,0.2);
+    border-radius: 6px;
+    padding: 0.7rem 1rem;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent4);
+  }
+  .why-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.7rem 1rem;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* RULES */
+  .rule-list { display: flex; flex-direction: column; gap: 0.7rem; }
+  .rule {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.9rem 1.1rem;
+  }
+  .rule-icon { font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+  .rule-text { font-size: 14px; }
+  .rule-text strong { color: #fff; }
+
+  /* SCORING TABLE */
+  .score-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .score-table th {
+    text-align: left; padding: 0.7rem 1rem;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 1px;
+    color: var(--muted); border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+  }
+  .score-table td { padding: 0.8rem 1rem; border-bottom: 1px solid rgba(42,42,58,0.6); }
+  .score-table tr:last-child td { border-bottom: none; }
+  .score-table .add { color: var(--accent); font-family: var(--mono); font-weight: 700; }
+
+  /* STUDY SCHEDULE */
+  .schedule { display: flex; flex-direction: column; gap: 0; }
+  .sched-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(42,42,58,0.6);
+  }
+  .sched-item:last-child { border-bottom: none; }
+  .sched-time {
+    font-family: var(--mono); font-size: 12px;
+    color: var(--accent2); background: rgba(129,140,248,0.1);
+    border: 1px solid rgba(129,140,248,0.2);
+    border-radius: 6px; padding: 4px 10px;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .sched-content h4 { font-size: 14px; color: #fff; font-weight: 600; margin-bottom: 3px; }
+  .sched-content p { font-size: 13px; color: var(--muted); }
+
+  /* ALERT */
+  .alert {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: rgba(251,191,36,0.08);
+    border: 1px solid rgba(251,191,36,0.25);
+    border-radius: 10px; padding: 1rem 1.2rem;
+    margin-bottom: 2rem;
+  }
+  .alert-icon { font-size: 20px; flex-shrink: 0; }
+  .alert-text { font-size: 14px; color: var(--text); }
+  .alert-text strong { color: var(--accent3); }
+
+  /* QUICK TIPS */
+  .tips { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+  @media (max-width: 560px) { .tips { grid-template-columns: 1fr; } }
+  .tip {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 1rem; font-size: 13px; color: var(--muted);
+  }
+  .tip strong { color: var(--text); display: block; margin-bottom: 4px; }
+
+  /* FUNCTION ANATOMY */
+  .func-anatomy {
+    background: #0a0a10; border: 1px solid var(--border);
+    border-radius: 10px; padding: 1.5rem; margin-top: 1rem;
+  }
+  .func-line { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 0.6rem; font-family: var(--mono); font-size: 13px; }
+  .func-line:last-child { margin-bottom: 0; }
+  .ann { font-size: 12px; color: var(--muted); font-family: var(--body); margin-top: 3px; }
+
+  h3.subsection { font-size: 14px; color: var(--accent2); margin: 1.2rem 0 0.7rem; font-weight: 600; }
+
+  .divider { height: 1px; background: var(--border); margin: 1.2rem 0; }
+
+  .inline-code {
+    font-family: var(--mono); font-size: 12px;
+    background: rgba(129,140,248,0.12); color: var(--accent2);
+    border-radius: 4px; padding: 1px 6px;
+  }
+
+  .footer {
+    text-align: center; margin-top: 3rem;
+    font-family: var(--mono); font-size: 11px;
+    color: #2a2a3a; letter-spacing: 2px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="exam-tag">TOOLS FOR BUSINESS ANALYTICS</div>
+    <h1>Exam Study Guide</h1>
+    <p>Complete reference for your exam tomorrow — trace problems, coding patterns, and key rules.</p>
+    <div class="meta-row">
+      <div class="meta-item">⏱ <span>80 minutes</span></div>
+      <div class="meta-item">📖 <span>Open book / notes</span></div>
+      <div class="meta-item">📄 <span>On paper</span></div>
+      <div class="meta-item">🔢 <span>5 trace + 1 coding problem</span></div>
+    </div>
+  </div>
+
+  <!-- ALERT -->
+  <div class="alert">
+    <div class="alert-icon">⚡</div>
+    <div class="alert-text"><strong>Tonight's priority:</strong> Do every trace problem on paper without running the code. Write out the output line by line. This is the single most effective thing you can do right now.</div>
+  </div>
+
+  <!-- TONIGHT'S STUDY SCHEDULE -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">00</div>
+      <h2>Tonight's Study Schedule</h2>
+    </div>
+    <div class="section-body">
+      <div class="schedule">
+        <div class="sched-item">
+          <div class="sched-time">30 min</div>
+          <div class="sched-content">
+            <h4>Trace all 8 problems from the practice exam on paper</h4>
+            <p>Do #1–#8. Write out exactly what appears in the console, or write "Error" and say why.</p>
+          </div>
+        </div>
+        <div class="sched-item">
+          <div class="sched-time">20 min</div>
+          <div class="sched-content">
+            <h4>Study the 6 syntax/logic rules</h4>
+            <p>Read Section 03 of this guide. These cover the most common exam mistakes.</p>
+          </div>
+        </div>
+        <div class="sched-item">
+          <div class="sched-time">30 min</div>
+          <div class="sched-content">
+            <h4>Write the compute_patient_priority() function from scratch</h4>
+            <p>Close this guide and write it on paper. Then check against Section 05.</p>
+          </div>
+        </div>
+        <div class="sched-item">
+          <div class="sched-time">15 min</div>
+          <div class="sched-content">
+            <h4>Review your worksheets & poll questions</h4>
+            <p>Focus on any loop or condition problems you got wrong before.</p>
+          </div>
+        </div>
+        <div class="sched-item">
+          <div class="sched-time">5 min</div>
+          <div class="sched-content">
+            <h4>Prep your notes for the exam</h4>
+            <p>Tab your Colab notebooks. Write a 1-page cheat sheet. Sleep early — you're ready.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC OVERVIEW -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">01</div>
+      <h2>Topics on the Exam</h2>
+    </div>
+    <div class="section-body">
+      <div class="topic-grid">
+        <div class="topic-card">
+          <h3><span class="dot dot-green"></span>Variables</h3>
+          <p>Valid names, correct assignment syntax, data types. Watch for invalid characters like <span class="inline-code">$</span> or commas in numbers.</p>
+        </div>
+        <div class="topic-card">
+          <h3><span class="dot dot-purple"></span>Conditions</h3>
+          <p><span class="inline-code">if / elif / else</span> logic, nesting, and how conditions chain. Includes the scoring logic pattern.</p>
+        </div>
+        <div class="topic-card">
+          <h3><span class="dot dot-yellow"></span>Repetition</h3>
+          <p><span class="inline-code">for</span> and <span class="inline-code">while</span> loops, nested loops, <span class="inline-code">break</span>, and infinite loop detection.</p>
+        </div>
+        <div class="topic-card">
+          <h3><span class="dot dot-green"></span>Functions</h3>
+          <p>Defining with <span class="inline-code">def</span>, using <span class="inline-code">@tool</span>, parameters, return values, and docstrings.</p>
+        </div>
+        <div class="topic-card">
+          <h3><span class="dot dot-purple"></span>Lists vs. Tuples</h3>
+          <p>Lists are mutable <span class="inline-code">[ ]</span>, tuples are immutable <span class="inline-code">( )</span>. Indexing starts at 0. Case matters for variable names.</p>
+        </div>
+        <div class="topic-card">
+          <h3><span class="dot dot-yellow"></span>LLM Agents & Tools</h3>
+          <p>The <span class="inline-code">@tool</span> decorator pattern, how agents call tools with typed parameters, return types.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRACE PROBLEMS — ANSWERS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">02</div>
+      <h2>All 8 Trace Problems — Answers & Why</h2>
+    </div>
+    <div class="section-body">
+      <div class="trace-list">
+
+        <!-- #1 -->
+        <div class="trace-item">
+          <div class="trace-header">
+            <span class="trace-num">PROBLEM #1</span>
+            <span class="badge badge-error">SyntaxError</span>
+          </div>
+          <div class="trace-body">
+            <div class="trace-section">
+              <label>Code</label>
+              <div class="code-block"><span class="c-var">A</span> <span class="c-op">=</span> <span class="c-num">5</span>
+<span class="c-var">B</span> <span class="c-op">=</span> <span class="c-num">2</span>
+<span class="c-var">A</span> <span class="c-op">+</span> <span class="c-var">B</span> <span class="c-op">=</span> <span class="c-var">C</span></div>
+            </div>
+            <div class="trace-section">
+              <label>What Happens</label>
+              <div class="error-box">SyntaxError: can't assign to operator</div>
+              <div class="why-box" style="margin-top:8px">Assignment goes LEFT = RIGHT. You can't put an expression on the left side. Should be <span class="inline-code">C = A + B</span>.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- #2 -->
+        <div class="trace-item">
+          <div class="trace-header">
+            <span class="trace-num">PROBLEM #2</span>
+            <span class="badge badge-error">NameError</span>
+          </div>
+          <div class="trace-body">
+            <div class="trace-section">
+              <label>Code</label>
+              <div class="code-block"><span class="c-var">h</span> <span class="c-op">=</span> [<span class="c-num">1</span>,<span class="c-num">2</span>,<span class="c-num">3</span>,<span class="c-num">4</span>,<span class="c-num">5</span>]
+<span class="c-fn">print</span>(<span class="c-var">H</span>[<span class="c-num">1</span>])</div>
+            </div>
+            <div class="trace-section">
+              <label>What Happens</label>
+              <div class="error-box">NameError: name 'H' is not defined</div>
+              <div class="why-box" style="margin-top:8px">Python is case-sensitive. The list is <span class="inline-code">h</span> (lowercase), not <span class="inline-code">H</span>. If it were correct, it would print <strong>2</strong> (index 1).</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- #3 -->
+        <div class="trace-item">
+          <div class="trace-header">
+            <span class="trace-num">PROBLEM #3</span>
+            <span class="badge badge-output">Output: "tax"</span>
+          </div>
+          <div class="trace-body">
+            <div class="trace-section">
+              <label>Code</label>
+              <div class="code-block"><span class="c-var">tax</span> <span class="c-op">=</span> <span class="c-num">100</span>
+<span class="c-cm">#print(tax)</span>
+<span class="c-fn">print</span>(<span class="c-str">"tax"</span>)</div>
+            </div>
+            <div class="trace-section">
+              <label>What Happens</label>
+              <div class="answer-box">tax</div>
+              <div class="why-box" style="margin-top:8px">The first print is commented out (ignored). The second prints the <em>string</em> "tax", not the variable. Quotes = string literal.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- #4 -->
+        <div class="trace-item">
+          <div class="trace-header">
+            <span class="trace-num">PROBLEM #4</span>
+            <span class="badge badge-error">SyntaxError</span>
+          </div>
+          <div class="trace-body">
+            <div class="trace-section">
+              <label>Code</label>
+              <div class="code-block"><span class="c-var">salary</span> <span class="c-op">=</span> <span class="c-num">$1,234.56</span>
+<span class="c-fn">print</span>(<span class="c-var">salary</span>)</div>
+            </div>
+            <div class="trace-section">
+              <label>What Happens</label>
+              <div class="error-box">SyntaxError: invalid syntax</div>
+              <div class="why-box" style="margin-top:8px"><span class="inline-code">$</span> is not valid in Python. Commas in numbers are also illegal. Should be <span class="inline-code">salary = 1234.56</span>.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- #5 -->
+        <div class="trace-item">
+          <div class="trace-header">
+            <span class="trace-num">PROBLEM #5</span>
+            <span class="badge badge-loop">While Loop — 3 iterations</span>
+          </div>
+          <div class="trace-body">
+            <div class="trace-section">
+              <label>Code</label>
+              <div class="code-block"><span class="c-var">x</span> <span class="c-op">=</span> <span class="c-num">1</span>
+<span class="c-kw">while</span> <span class="c-var">x</span> <span class="c-op">&lt;=</span> <span class="c-num">3</span>:
+  <span class="c-fn">print</span>(<span class="c-str">"# "</span>, <span class="c-var">x</span>)
+  <span class="c-var">x</span> <span class="c-op">+=</span> <span class="c-num">1</span></div>
+            </div>
+            <div class="trace-section">
+              <label>Console Output</label>
+              <div class="answer-box">#  1
+#  2
+#  3</div>
+              <div class="why-box" style="margin-top:8px">x starts at 1, increments each loop. When x becomes 4, condition fails and loop ends.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- #6 -->
+        <div class="trace-item">
+          <div class="trace-header">
+            <span class="trace-num">PROBLEM #6</span>
+            <span class="badge badge-error">Infinite Loop</span>
+          </div>
+          <div class="trace-body">
+            <div class="trace-section">
+              <label>Code</label>
+              <div class="code-block"><span class="c-var">num</span> <span class="c-op">=</span> <span class="c-num">10</span>
+<span class="c-kw">while</span> <span class="c-var">num</span> <span class="c-op">&gt;</span> <span class="c-num">0</span>:
+  <span class="c-fn">print</span>(<span class="c-var">num</span>)</div>
+            </div>
+            <div class="trace-section">
+              <label>What Happens</label>
+              <div class="error-box">Infinite loop — prints 10 forever</div>
+              <div class="why-box" style="margin-top:8px"><span class="inline-code">num</span> is never decremented inside the loop. The condition <span class="inline-code">num &gt; 0</span> is always True. Need <span class="inline-code">num -= 1</span>.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- #7 -->
+        <div class="trace-item">
+          <div class="trace-header">
+            <span class="trace-num">PROBLEM #7</span>
+            <span class="badge badge-loop">Nested Loops — 4 lines</span>
+          </div>
+          <div class="trace-body">
+            <div class="trace-section">
+              <label>Code</label>
+              <div class="code-block"><span class="c-var">colors</span> <span class="c-op">=</span> [<span class="c-str">"red"</span>, <span class="c-str">"blue"</span>]
+<span class="c-var">fruits</span> <span class="c-op">=</span> [<span class="c-str">"apple"</span>, <span class="c-str">"banana"</span>]
+<span class="c-kw">for</span> <span class="c-var">color</span> <span class="c-kw">in</span> <span class="c-var">colors</span>:
+  <span class="c-kw">for</span> <span class="c-var">fruit</span> <span class="c-kw">in</span> <span class="c-var">fruits</span>:
+    <span class="c-fn">print</span>(<span class="c-var">color</span>, <span class="c-var">fruit</span>)</div>
+            </div>
+            <div class="trace-section">
+              <label>Console Output</label>
+              <div class="answer-box">red apple
+red banana
+blue apple
+blue banana</div>
+              <div class="why-box" style="margin-top:8px">Outer loop runs 2× (colors), inner loop runs 2× per outer = 4 total prints. For each color, every fruit is printed.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- #8 -->
+        <div class="trace-item">
+          <div class="trace-header">
+            <span class="trace-num">PROBLEM #8</span>
+            <span class="badge badge-loop">Break — 2 iterations</span>
+          </div>
+          <div class="trace-body">
+            <div class="trace-section">
+              <label>Code</label>
+              <div class="code-block"><span class="c-var">chosen_letter</span> <span class="c-op">=</span> <span class="c-str">"b"</span>
+<span class="c-var">letter_list</span> <span class="c-op">=</span> [<span class="c-str">"a"</span>,<span class="c-str">"b"</span>,<span class="c-str">"c"</span>,<span class="c-str">"d"</span>,<span class="c-str">"e"</span>,<span class="c-str">"f"</span>]
+<span class="c-kw">for</span> <span class="c-var">a_letter</span> <span class="c-kw">in</span> <span class="c-var">letter_list</span>:
+  <span class="c-kw">if</span> <span class="c-var">a_letter</span> <span class="c-op">==</span> <span class="c-var">chosen_letter</span>:
+    <span class="c-fn">print</span>(<span class="c-var">a_letter</span> <span class="c-op">+</span> <span class="c-str">" is a match."</span>)
+    <span class="c-kw">break</span></div>
+            </div>
+            <div class="trace-section">
+              <label>Console Output</label>
+              <div class="answer-box">b is a match.</div>
+              <div class="why-box" style="margin-top:8px">Loop runs iteration 1 (a — no match), iteration 2 (b — match! prints and breaks). <strong>Answer to "how many loops": 2</strong></div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end trace-list -->
+    </div>
+  </div>
+
+  <!-- SYNTAX RULES -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">03</div>
+      <h2>The 6 Rules You Must Know Cold</h2>
+    </div>
+    <div class="section-body">
+      <div class="rule-list">
+        <div class="rule">
+          <div class="rule-icon">①</div>
+          <div class="rule-text"><strong>Assignment direction:</strong> The variable goes on the LEFT. <span class="inline-code">C = A + B</span> ✅ &nbsp; <span class="inline-code">A + B = C</span> ❌</div>
+        </div>
+        <div class="rule">
+          <div class="rule-icon">②</div>
+          <div class="rule-text"><strong>Python is case-sensitive:</strong> <span class="inline-code">h</span> and <span class="inline-code">H</span> are completely different variables. Always match the exact name used in the assignment.</div>
+        </div>
+        <div class="rule">
+          <div class="rule-icon">③</div>
+          <div class="rule-text"><strong>Strings vs. variables in print:</strong> <span class="inline-code">print(tax)</span> prints the value. <span class="inline-code">print("tax")</span> prints the word tax literally.</div>
+        </div>
+        <div class="rule">
+          <div class="rule-icon">④</div>
+          <div class="rule-text"><strong>Valid numbers:</strong> No <span class="inline-code">$</span>, no commas. <span class="inline-code">salary = 1234.56</span> ✅ &nbsp; <span class="inline-code">salary = $1,234.56</span> ❌</div>
+        </div>
+        <div class="rule">
+          <div class="rule-icon">⑤</div>
+          <div class="rule-text"><strong>While loops need a termination condition:</strong> The loop variable MUST change inside the loop or it runs forever. Always check for <span class="inline-code">+= 1</span> or <span class="inline-code">-= 1</span>.</div>
+        </div>
+        <div class="rule">
+          <div class="rule-icon">⑥</div>
+          <div class="rule-text"><strong>List indexing starts at 0:</strong> For <span class="inline-code">h = [1,2,3,4,5]</span>, <span class="inline-code">h[0]</span> is 1, <span class="inline-code">h[1]</span> is 2, <span class="inline-code">h[4]</span> is 5.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LISTS VS TUPLES -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">04</div>
+      <h2>Lists vs. Tuples — Quick Reference</h2>
+    </div>
+    <div class="section-body">
+      <div class="tips">
+        <div class="tip">
+          <strong>List [ ] — Mutable</strong>
+          Can be changed after creation. Add, remove, or modify items. Used when data changes over time (e.g., patient list, reasons list).
+          <div class="code-block" style="margin-top:8px;font-size:12px"><span class="c-var">colors</span> = [<span class="c-str">"red"</span>, <span class="c-str">"blue"</span>]
+<span class="c-var">colors</span>.<span class="c-fn">append</span>(<span class="c-str">"green"</span>)</div>
+        </div>
+        <div class="tip">
+          <strong>Tuple ( ) — Immutable</strong>
+          Cannot be changed after creation. Used for fixed data (e.g., coordinates, return values that shouldn't change).
+          <div class="code-block" style="margin-top:8px;font-size:12px"><span class="c-var">point</span> = (<span class="c-num">3</span>, <span class="c-num">4</span>)
+<span class="c-cm"># point[0] = 5  → Error!</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CODING PROBLEM -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">05</div>
+      <h2>The Coding Problem — compute_patient_priority()</h2>
+    </div>
+    <div class="section-body">
+
+      <h3 class="subsection">Step 1 — List Variables</h3>
+      <div class="tips">
+        <div class="tip"><strong>months_since_cleaning</strong> int — months since last cleaning</div>
+        <div class="tip"><strong>pending_procedures</strong> int — open treatment plan items</div>
+        <div class="tip"><strong>balance_usd</strong> float — money owed to clinic</div>
+        <div class="tip"><strong>years_since_xray</strong> float — years since last X-ray</div>
+        <div class="tip"><strong>score</strong> float — starts at 0.0, max 1.0</div>
+        <div class="tip"><strong>reasons</strong> list — collects reason strings</div>
+      </div>
+
+      <h3 class="subsection">Step 2 — Scoring Logic (memorize this table!)</h3>
+      <table class="score-table">
+        <thead>
+          <tr><th>Condition</th><th>Add</th><th>Reason to append</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>months_since_cleaning &gt; 12</td><td class="add">+0.40</td><td>"cleaning is more than 12 months overdue"</td></tr>
+          <tr><td>months_since_cleaning &gt; 6 (else)</td><td class="add">+0.20</td><td>"patient is due for their next cleaning"</td></tr>
+          <tr><td>pending_procedures &gt; 2</td><td class="add">+0.25</td><td>"more than 2 pending procedures"</td></tr>
+          <tr><td>pending_procedures &gt;= 1 (else)</td><td class="add">+0.10</td><td>"has at least 1 pending procedure"</td></tr>
+          <tr><td>balance_usd &gt; 500</td><td class="add">+0.20</td><td>"outstanding balance above $500"</td></tr>
+          <tr><td>years_since_xray &gt; 2</td><td class="add">+0.15</td><td>"X-ray more than 2 years old"</td></tr>
+          <tr><td>score &gt; 1.0</td><td class="add">cap at 1.0</td><td>—</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subsection">Step 3 — The Code</h3>
+      <div class="code-block"><span class="c-kw">from</span> langchain.tools <span class="c-kw">import</span> tool
+
+<span class="c-var">@tool</span>
+<span class="c-kw">def</span> <span class="c-fn">compute_patient_priority</span>(
+    <span class="c-var">months_since_cleaning</span>: <span class="c-fn">int</span>,
+    <span class="c-var">pending_procedures</span>: <span class="c-fn">int</span>,
+    <span class="c-var">balance_usd</span>: <span class="c-fn">float</span>,
+    <span class="c-var">years_since_xray</span>: <span class="c-fn">float</span>) -> <span class="c-fn">list</span>:
+    <span class="c-str">"""Return a list with a float priority score (0.0-1.0) and reasons."""</span>
+
+    <span class="c-cm"># Start score at zero and create empty reasons list</span>
+    <span class="c-var">score</span> = <span class="c-num">0.0</span>
+    <span class="c-var">reasons</span> = []
+
+    <span class="c-cm"># Stage 1: Check cleaning recency</span>
+    <span class="c-kw">if</span> <span class="c-var">months_since_cleaning</span> > <span class="c-num">12</span>:
+        <span class="c-var">score</span> += <span class="c-num">0.40</span>
+        <span class="c-var">reasons</span>.<span class="c-fn">append</span>(<span class="c-str">"cleaning is more than 12 months overdue"</span>)
+    <span class="c-kw">elif</span> <span class="c-var">months_since_cleaning</span> > <span class="c-num">6</span>:
+        <span class="c-var">score</span> += <span class="c-num">0.20</span>
+        <span class="c-var">reasons</span>.<span class="c-fn">append</span>(<span class="c-str">"patient is due for their next cleaning"</span>)
+
+    <span class="c-cm"># Stage 2: Check pending procedures</span>
+    <span class="c-kw">if</span> <span class="c-var">pending_procedures</span> > <span class="c-num">2</span>:
+        <span class="c-var">score</span> += <span class="c-num">0.25</span>
+        <span class="c-var">reasons</span>.<span class="c-fn">append</span>(<span class="c-str">"more than 2 pending procedures"</span>)
+    <span class="c-kw">elif</span> <span class="c-var">pending_procedures</span> >= <span class="c-num">1</span>:
+        <span class="c-var">score</span> += <span class="c-num">0.10</span>
+        <span class="c-var">reasons</span>.<span class="c-fn">append</span>(<span class="c-str">"has at least 1 pending procedure"</span>)
+
+    <span class="c-cm"># Stage 3: Check outstanding balance</span>
+    <span class="c-kw">if</span> <span class="c-var">balance_usd</span> > <span class="c-num">500</span>:
+        <span class="c-var">score</span> += <span class="c-num">0.20</span>
+        <span class="c-var">reasons</span>.<span class="c-fn">append</span>(<span class="c-str">"outstanding balance above $500"</span>)
+
+    <span class="c-cm"># Stage 4: Check X-ray age</span>
+    <span class="c-kw">if</span> <span class="c-var">years_since_xray</span> > <span class="c-num">2</span>:
+        <span class="c-var">score</span> += <span class="c-num">0.15</span>
+        <span class="c-var">reasons</span>.<span class="c-fn">append</span>(<span class="c-str">"X-ray more than 2 years old"</span>)
+
+    <span class="c-cm"># Cap score at 1.0</span>
+    <span class="c-kw">if</span> <span class="c-var">score</span> > <span class="c-num">1.0</span>:
+        <span class="c-var">score</span> = <span class="c-num">1.0</span>
+
+    <span class="c-cm"># If no issues found, explain that</span>
+    <span class="c-kw">if</span> <span class="c-fn">len</span>(<span class="c-var">reasons</span>) == <span class="c-num">0</span>:
+        <span class="c-var">reasons</span>.<span class="c-fn">append</span>(<span class="c-str">"No outreach needed; patient is current."</span>)
+
+    <span class="c-cm"># Return the rounded score and reasons list</span>
+    <span class="c-kw">return</span> [<span class="c-fn">round</span>(<span class="c-var">score</span>, <span class="c-num">2</span>), <span class="c-var">reasons</span>]</div>
+
+      <h3 class="subsection">Worked Example — Ben Alder (P-102)</h3>
+      <div class="tips">
+        <div class="tip"><strong>18 months since cleaning</strong> → &gt;12 → +0.40</div>
+        <div class="tip"><strong>3 pending procedures</strong> → &gt;2 → +0.25</div>
+        <div class="tip"><strong>$850 balance</strong> → &gt;$500 → +0.20</div>
+        <div class="tip"><strong>3 years since X-ray</strong> → &gt;2 → +0.15</div>
+      </div>
+      <div style="margin-top:1rem">
+        <div class="answer-box">Total: 0.40 + 0.25 + 0.20 + 0.15 = 1.00 → capped at 1.0 ✅</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WRITE PYTHON CODE SEGMENT #1 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">06</div>
+      <h2>Write a Python Code Segment — Practice Problem #1</h2>
+    </div>
+    <div class="section-body">
+      <p style="color:var(--muted); margin-bottom:1rem">Calculate ⁵√16 and round to 4 decimal places.</p>
+      <div class="code-block"><span class="c-cm"># The 5th root of 16 is the same as 16 to the power of (1/5)</span>
+<span class="c-var">result</span> = <span class="c-num">16</span> ** (<span class="c-num">1</span>/<span class="c-num">5</span>)
+
+<span class="c-cm"># Round to 4 decimal places using the round() function</span>
+<span class="c-var">result</span> = <span class="c-fn">round</span>(<span class="c-var">result</span>, <span class="c-num">4</span>)
+
+<span class="c-fn">print</span>(<span class="c-var">result</span>)  <span class="c-cm"># Output: 1.7411</span></div>
+    </div>
+  </div>
+
+  <!-- LAST-MINUTE TIPS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">07</div>
+      <h2>Last-Minute Exam Tips</h2>
+    </div>
+    <div class="section-body">
+      <div class="rule-list">
+        <div class="rule">
+          <div class="rule-icon">📝</div>
+          <div class="rule-text"><strong>Use the 3-step template on the coding problem:</strong> List your variables first, draw a quick diagram, then code. Even under pressure this structure will save you.</div>
+        </div>
+        <div class="rule">
+          <div class="rule-icon">💬</div>
+          <div class="rule-text"><strong>Comment every line of code</strong> — the exam explicitly says you lose points for code you can't explain. Write what each line does in plain English.</div>
+        </div>
+        <div class="rule">
+          <div class="rule-icon">🔍</div>
+          <div class="rule-text"><strong>Read the trace problems slowly.</strong> Look for: wrong variable names, missing increments, <span class="inline-code">$</span> signs, commas in numbers, and string vs. variable prints.</div>
+        </div>
+        <div class="rule">
+          <div class="rule-icon">⚠️</div>
+          <div class="rule-text"><strong>Don't use strategies not covered in class.</strong> The exam warns against this specifically. Stick to <span class="inline-code">if/elif/else</span>, <span class="inline-code">for</span>/<span class="inline-code">while</span>, <span class="inline-code">def</span>, lists, and <span class="inline-code">@tool</span>.</div>
+        </div>
+        <div class="rule">
+          <div class="rule-icon">📌</div>
+          <div class="rule-text"><strong>Not all information in the coding problem is relevant.</strong> The business story is context — focus on what variables and logic you actually need to code.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">ATBA STUDY GUIDE — GOOD LUCK TOMORROW ✦</div>
+</div>
+</body>
+</html>

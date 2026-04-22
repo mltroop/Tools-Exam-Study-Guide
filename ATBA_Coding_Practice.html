@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATBA Coding Practice Problems</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf8f4;
+    --surface: #ffffff;
+    --surface2: #f3f0ea;
+    --border: #e2ddd4;
+    --ink: #1a1714;
+    --ink2: #4a4540;
+    --muted: #8c857c;
+    --accent: #c84b2f;
+    --accent2: #2563eb;
+    --accent3: #059669;
+    --accent4: #7c3aed;
+    --accent5: #d97706;
+    --mono: 'IBM Plex Mono', monospace;
+    --serif: 'Lora', serif;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.05);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 15px;
+    line-height: 1.75;
+    padding: 2rem 1rem 5rem;
+  }
+
+  .container { max-width: 900px; margin: 0 auto; }
+
+  /* NAV TABS */
+  .tab-nav {
+    display: flex; gap: 0; margin-bottom: 0;
+    border-bottom: 2px solid var(--border);
+    overflow-x: auto;
+  }
+  .tab-btn {
+    padding: 0.8rem 1.2rem;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.5px;
+    color: var(--muted); background: transparent;
+    border: none; cursor: pointer;
+    border-bottom: 2px solid transparent; margin-bottom: -2px;
+    white-space: nowrap; transition: all 0.15s;
+    text-transform: uppercase;
+  }
+  .tab-btn:hover { color: var(--ink2); }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* HEADER */
+  .header {
+    padding: 2.5rem 0 1.5rem;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 2rem;
+  }
+  .header-label {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 3px;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 0.5rem;
+  }
+  .header h1 { font-size: 2.2rem; font-weight: 600; color: var(--ink); line-height: 1.2; }
+  .header p { color: var(--ink2); margin-top: 0.5rem; font-size: 14px; }
+
+  /* SECTION TITLE */
+  .sec-title {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+    color: var(--muted); text-transform: uppercase;
+    margin: 2rem 0 1rem; padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1.5rem;
+    box-shadow: var(--shadow); margin-bottom: 1.2rem;
+  }
+  .card h3 { font-size: 1rem; font-weight: 600; color: var(--ink); margin-bottom: 0.5rem; }
+  .card p, .card li { font-size: 14px; color: var(--ink2); }
+  .card ul { padding-left: 1.2rem; }
+  .card ul li { margin-bottom: 4px; }
+
+  /* ANNOTATED CODE */
+  .annotated { display: flex; flex-direction: column; gap: 0; }
+  .ann-line {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0; border-bottom: 1px solid var(--surface2);
+  }
+  .ann-line:last-child { border-bottom: none; }
+  .ann-code {
+    background: #1a1714; padding: 0.5rem 1.2rem;
+    font-family: var(--mono); font-size: 13px;
+    line-height: 1.8; white-space: pre; overflow-x: auto;
+  }
+  .ann-explain {
+    background: #fffdf9; padding: 0.5rem 1.2rem;
+    font-size: 13px; color: var(--ink2);
+    border-left: 1px solid var(--border);
+    display: flex; align-items: center;
+  }
+  @media (max-width: 640px) {
+    .ann-line { grid-template-columns: 1fr; }
+    .ann-explain { border-left: none; border-top: 1px solid var(--border); }
+  }
+
+  /* CODE COLORS */
+  .ck { color: #818cf8; }
+  .cf { color: #6ee7b7; }
+  .cs { color: #fbbf24; }
+  .cn { color: #f87171; }
+  .cc { color: #4a5568; font-style: italic; }
+  .cv { color: #e2e8f0; }
+  .co { color: #94a3b8; }
+  .cd { color: #f0abfc; }
+
+  /* PLAIN CODE BLOCK */
+  .code-block {
+    background: #1a1714; border-radius: 8px;
+    padding: 1.2rem 1.4rem; font-family: var(--mono);
+    font-size: 13px; line-height: 1.9; overflow-x: auto;
+    white-space: pre; margin: 0.8rem 0;
+  }
+
+  /* STEP METHOD */
+  .steps { display: flex; flex-direction: column; gap: 1rem; }
+  .step {
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .step-num {
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-size: 13px; font-weight: 600;
+    flex-shrink: 0;
+  }
+  .step-body { flex: 1; padding-top: 4px; }
+  .step-body h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .step-body p { font-size: 14px; color: var(--ink2); }
+
+  /* VARIABLE TABLE */
+  .var-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 0.8rem 0; }
+  .var-table th {
+    text-align: left; padding: 0.5rem 0.8rem;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 1px;
+    color: var(--muted); border-bottom: 2px solid var(--border);
+    text-transform: uppercase;
+  }
+  .var-table td { padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--border); }
+  .var-table tr:last-child td { border-bottom: none; }
+  .var-table code { font-family: var(--mono); font-size: 12px; }
+  .type-badge {
+    font-family: var(--mono); font-size: 11px; padding: 1px 7px;
+    border-radius: 4px; font-weight: 600;
+  }
+  .t-int { background: rgba(37,99,235,0.1); color: var(--accent2); }
+  .t-float { background: rgba(5,150,105,0.1); color: var(--accent3); }
+  .t-str { background: rgba(217,119,6,0.1); color: var(--accent5); }
+  .t-list { background: rgba(124,58,237,0.1); color: var(--accent4); }
+  .t-bool { background: rgba(200,75,47,0.1); color: var(--accent); }
+
+  /* SCORING TABLE */
+  .score-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 0.8rem 0; }
+  .score-table th {
+    text-align: left; padding: 0.6rem 0.9rem;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 1px;
+    color: var(--muted); border-bottom: 2px solid var(--border);
+    text-transform: uppercase; background: var(--surface2);
+  }
+  .score-table td { padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--border); }
+  .score-table tr:last-child td { border-bottom: none; }
+  .score-table .add { font-family: var(--mono); font-weight: 700; }
+  .add-high { color: var(--accent); }
+  .add-med { color: var(--accent5); }
+  .add-low { color: var(--accent3); }
+
+  /* WORKED EXAMPLE */
+  .worked {
+    background: var(--surface2); border-radius: 10px;
+    padding: 1.2rem 1.5rem; margin: 1rem 0;
+    border-left: 3px solid var(--accent3);
+  }
+  .worked h4 { font-size: 13px; font-family: var(--mono); color: var(--accent3); margin-bottom: 0.8rem; letter-spacing: 1px; }
+  .worked-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  @media (max-width: 560px) { .worked-grid { grid-template-columns: 1fr; } }
+  .worked-item { font-size: 13px; color: var(--ink2); }
+  .worked-item strong { color: var(--ink); }
+  .worked-total {
+    margin-top: 0.8rem; padding-top: 0.8rem; border-top: 1px solid var(--border);
+    font-family: var(--mono); font-size: 14px; color: var(--accent3); font-weight: 600;
+  }
+
+  /* PROBLEM HEADER */
+  .prob-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;
+  }
+  .prob-title { font-size: 1.6rem; font-weight: 600; line-height: 1.2; }
+  .prob-tag {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 1px;
+    padding: 4px 12px; border-radius: 20px; font-weight: 600;
+    text-transform: uppercase; flex-shrink: 0;
+  }
+  .tag-dental { background: rgba(200,75,47,0.1); color: var(--accent); border: 1px solid rgba(200,75,47,0.2); }
+  .tag-hotel { background: rgba(37,99,235,0.1); color: var(--accent2); border: 1px solid rgba(37,99,235,0.2); }
+  .tag-hr { background: rgba(5,150,105,0.1); color: var(--accent3); border: 1px solid rgba(5,150,105,0.2); }
+  .tag-retail { background: rgba(124,58,237,0.1); color: var(--accent4); border: 1px solid rgba(124,58,237,0.2); }
+  .tag-explain { background: rgba(217,119,6,0.1); color: var(--accent5); border: 1px solid rgba(217,119,6,0.2); }
+
+  /* CALLOUT */
+  .callout {
+    display: flex; gap: 12px; padding: 1rem 1.2rem;
+    border-radius: 8px; margin: 1rem 0; font-size: 14px;
+  }
+  .callout-warn { background: rgba(217,119,6,0.08); border: 1px solid rgba(217,119,6,0.25); }
+  .callout-tip { background: rgba(5,150,105,0.08); border: 1px solid rgba(5,150,105,0.2); }
+  .callout-key { background: rgba(37,99,235,0.07); border: 1px solid rgba(37,99,235,0.2); }
+  .callout-icon { font-size: 16px; flex-shrink: 0; }
+  .callout p { color: var(--ink2); }
+  .callout strong { color: var(--ink); }
+
+  .inline-code {
+    font-family: var(--mono); font-size: 12px;
+    background: var(--surface2); color: var(--accent2);
+    border-radius: 4px; padding: 1px 6px;
+    border: 1px solid var(--border);
+  }
+
+  .divider { height: 1px; background: var(--border); margin: 1.5rem 0; }
+
+  .answer-reveal {
+    background: #1a1714; border-radius: 10px; margin-top: 1rem;
+    overflow: hidden;
+  }
+  .reveal-header {
+    padding: 0.7rem 1.2rem; background: rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-family: var(--mono); font-size: 11px; letter-spacing: 1px;
+    color: #6ee7b7; text-transform: uppercase;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .toggle-btn {
+    background: rgba(110,231,183,0.15); border: 1px solid rgba(110,231,183,0.3);
+    color: #6ee7b7; font-family: var(--mono); font-size: 11px;
+    padding: 3px 10px; border-radius: 4px; cursor: pointer;
+    transition: background 0.15s;
+  }
+  .toggle-btn:hover { background: rgba(110,231,183,0.25); }
+  .reveal-body { padding: 0 1.4rem; max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+  .reveal-body.open { max-height: 3000px; padding: 1.2rem 1.4rem; }
+
+  .footer {
+    text-align: center; margin-top: 4rem; font-family: var(--mono);
+    font-size: 11px; letter-spacing: 3px; color: var(--border);
+    text-transform: uppercase;
+  }
+
+  /* DIAGRAM */
+  .diagram {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1.5rem;
+    font-family: var(--mono); font-size: 12px; margin: 1rem 0;
+  }
+  .diag-row {
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 8px; flex-wrap: wrap;
+  }
+  .diag-box {
+    padding: 4px 10px; border-radius: 6px;
+    font-size: 12px; font-weight: 600;
+  }
+  .diag-arrow { color: var(--muted); font-size: 16px; }
+  .diag-input { background: rgba(37,99,235,0.1); color: var(--accent2); border: 1px solid rgba(37,99,235,0.2); }
+  .diag-process { background: rgba(217,119,6,0.1); color: var(--accent5); border: 1px solid rgba(217,119,6,0.2); }
+  .diag-output { background: rgba(5,150,105,0.1); color: var(--accent3); border: 1px solid rgba(5,150,105,0.2); }
+  .diag-label { color: var(--muted); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
+
+  /* PART LABEL */
+  .part-label {
+    display: inline-block;
+    background: var(--ink); color: var(--bg);
+    font-family: var(--mono); font-size: 10px; letter-spacing: 2px;
+    padding: 2px 8px; border-radius: 4px; text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="header-label">Tools for Business Analytics — Exam Prep</div>
+    <h1>Coding Problems:<br>Deep Explanation + Practice</h1>
+    <p>Every part of the dental problem explained line by line, plus 3 new business problems to practice.</p>
+  </div>
+
+  <!-- TAB NAV -->
+  <div class="tab-nav">
+    <button class="tab-btn active" onclick="showTab('explain')">① Dental — Full Explanation</button>
+    <button class="tab-btn" onclick="showTab('hotel')">② Hotel Upgrade Scorer</button>
+    <button class="tab-btn" onclick="showTab('hr')">③ Employee Bonus Calculator</button>
+    <button class="tab-btn" onclick="showTab('retail')">④ Retail Reorder Alert</button>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TAB 1: FULL EXPLANATION OF DENTAL PROBLEM -->
+  <!-- ============================================================ -->
+  <div class="tab-panel active" id="tab-explain">
+
+    <div class="sec-title" style="margin-top:2rem">The Original Problem — Fully Broken Down</div>
+
+    <div class="prob-header">
+      <div class="prob-title">Dental Patient Priority Scorer</div>
+      <div class="prob-tag tag-explain">Line-by-Line Explanation</div>
+    </div>
+
+    <div class="callout callout-key">
+      <div class="callout-icon">🔑</div>
+      <p><strong>The pattern you must recognize:</strong> This is a <em>scoring function</em>. It takes facts about one record, runs a series of if/elif checks, adds points to a running total, and returns the score plus a list of reasons. Your exam will almost certainly use this same pattern with a different business.</p>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="sec-title">Step 1 — List Your Variables</div>
+    <table class="var-table">
+      <thead>
+        <tr><th>Variable Name</th><th>Type</th><th>What it holds</th><th>Starting value</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>months_since_cleaning</code></td><td><span class="type-badge t-int">int</span></td><td>How many months ago was last cleaning</td><td>from input</td></tr>
+        <tr><td><code>pending_procedures</code></td><td><span class="type-badge t-int">int</span></td><td>How many treatments haven't been done yet</td><td>from input</td></tr>
+        <tr><td><code>balance_usd</code></td><td><span class="type-badge t-float">float</span></td><td>Money the patient owes</td><td>from input</td></tr>
+        <tr><td><code>years_since_xray</code></td><td><span class="type-badge t-float">float</span></td><td>How long ago was last X-ray</td><td>from input</td></tr>
+        <tr><td><code>score</code></td><td><span class="type-badge t-float">float</span></td><td>Running priority score (0.0 to 1.0)</td><td>0.0</td></tr>
+        <tr><td><code>reasons</code></td><td><span class="type-badge t-list">list</span></td><td>Collects reason strings as conditions trigger</td><td>[ ]</td></tr>
+      </tbody>
+    </table>
+
+    <!-- STEP 2 -->
+    <div class="sec-title">Step 2 — Draw a Diagram</div>
+    <div class="diagram">
+      <div class="diag-label" style="margin-bottom:12px">Business Logic Flow</div>
+      <div class="diag-row">
+        <span class="diag-label">INPUTS</span>
+        <span class="diag-arrow">→</span>
+        <span class="diag-box diag-input">months_since_cleaning</span>
+        <span class="diag-box diag-input">pending_procedures</span>
+        <span class="diag-box diag-input">balance_usd</span>
+        <span class="diag-box diag-input">years_since_xray</span>
+      </div>
+      <div class="diag-row" style="margin-top:10px">
+        <span class="diag-label">LOGIC</span>
+        <span class="diag-arrow">→</span>
+        <span class="diag-box diag-process">if cleaning &gt; 12 → +0.40</span>
+        <span class="diag-box diag-process">elif cleaning &gt; 6 → +0.20</span>
+      </div>
+      <div class="diag-row">
+        <span style="width:60px"></span>
+        <span class="diag-arrow">→</span>
+        <span class="diag-box diag-process">if procedures &gt; 2 → +0.25</span>
+        <span class="diag-box diag-process">elif procedures ≥ 1 → +0.10</span>
+      </div>
+      <div class="diag-row">
+        <span style="width:60px"></span>
+        <span class="diag-arrow">→</span>
+        <span class="diag-box diag-process">if balance &gt; 500 → +0.20</span>
+        <span class="diag-box diag-process">if xray &gt; 2yrs → +0.15</span>
+      </div>
+      <div class="diag-row">
+        <span style="width:60px"></span>
+        <span class="diag-arrow">→</span>
+        <span class="diag-box diag-process">cap score at 1.0</span>
+      </div>
+      <div class="diag-row" style="margin-top:10px">
+        <span class="diag-label">OUTPUT</span>
+        <span class="diag-arrow">→</span>
+        <span class="diag-box diag-output">score (float)</span>
+        <span class="diag-box diag-output">reasons (list)</span>
+      </div>
+    </div>
+
+    <!-- STEP 3 — ANNOTATED CODE -->
+    <div class="sec-title">Step 3 — Code, Explained Line by Line</div>
+
+    <div class="callout callout-tip">
+      <div class="callout-icon">💡</div>
+      <p>On the left is the code. On the right is what each line means in plain English. This is exactly how you should think through writing it on paper.</p>
+    </div>
+
+    <div class="annotated" style="border-radius:10px; overflow:hidden; border:1px solid var(--border);">
+
+      <div class="ann-line">
+        <div class="ann-code"><span class="ck">from</span> langchain.tools <span class="ck">import</span> <span class="cf">tool</span></div>
+        <div class="ann-explain">Import the @tool decorator from the LangChain library. This is what makes a regular Python function into an "agent tool" that an LLM can call.</div>
+      </div>
+
+      <div class="ann-line">
+        <div class="ann-code" style="background:#1e1c18; padding-top:0.8rem; padding-bottom:0.2rem;"><span class="cd">@tool</span></div>
+        <div class="ann-explain" style="background:#fffef7;"><strong>The @tool decorator.</strong> This line goes directly above def. It "decorates" the function — it registers it so an AI agent knows this function exists and can call it. Think of it as a label that says "this is a tool."</div>
+      </div>
+
+      <div class="ann-line">
+        <div class="ann-code"><span class="ck">def</span> <span class="cf">compute_patient_priority</span>(
+    <span class="cv">months_since_cleaning</span>: <span class="cf">int</span>,
+    <span class="cv">pending_procedures</span>: <span class="cf">int</span>,
+    <span class="cv">balance_usd</span>: <span class="cf">float</span>,
+    <span class="cv">years_since_xray</span>: <span class="cf">float</span>) -> <span class="cf">list</span>:</div>
+        <div class="ann-explain"><strong>def</strong> = define a function. The name is the function name. Inside the parentheses are the <em>parameters</em> (inputs). The <strong>: int</strong> and <strong>: float</strong> are type hints — they tell the agent what type of data to pass in. <strong>-> list</strong> means the function will return a list.</div>
+      </div>
+
+      <div class="ann-line">
+        <div class="ann-code">    <span class="cs">"""Return a list with a float score and reasons."""</span></div>
+        <div class="ann-explain"><strong>Docstring.</strong> The triple-quoted string right after def is a description of what the function does. The @tool decorator reads this to understand the function's purpose. Always include it.</div>
+      </div>
+
+      <div class="ann-line">
+        <div class="ann-code">    <span class="cc"># Initialize score and empty reasons list</span>
+    <span class="cv">score</span> <span class="co">=</span> <span class="cn">0.0</span>
+    <span class="cv">reasons</span> <span class="co">=</span> []</div>
+        <div class="ann-explain"><strong>Setup.</strong> Start score at zero — we'll add to it. Create an empty list called reasons — we'll append strings to it whenever a condition triggers. Always do this before any if statements.</div>
+      </div>
+
+      <div class="ann-line">
+        <div class="ann-code">    <span class="cc"># Stage 1: Cleaning recency</span>
+    <span class="ck">if</span> <span class="cv">months_since_cleaning</span> <span class="co">&gt;</span> <span class="cn">12</span>:
+        <span class="cv">score</span> <span class="co">+=</span> <span class="cn">0.40</span>
+        <span class="cv">reasons</span>.<span class="cf">append</span>(<span class="cs">"cleaning is 12+ months overdue"</span>)
+    <span class="ck">elif</span> <span class="cv">months_since_cleaning</span> <span class="co">&gt;</span> <span class="cn">6</span>:
+        <span class="cv">score</span> <span class="co">+=</span> <span class="cn">0.20</span>
+        <span class="cv">reasons</span>.<span class="cf">append</span>(<span class="cs">"patient is due for cleaning"</span>)</div>
+        <div class="ann-explain"><strong>if/elif pattern.</strong> Check the most urgent condition FIRST (>12). If that's true, add the larger amount and skip the elif. The elif only runs if the first if was FALSE. Use += to add to the running total. .append() adds a string to the list.</div>
+      </div>
+
+      <div class="ann-line">
+        <div class="ann-code">    <span class="cc"># Stage 2: Pending procedures</span>
+    <span class="ck">if</span> <span class="cv">pending_procedures</span> <span class="co">&gt;</span> <span class="cn">2</span>:
+        <span class="cv">score</span> <span class="co">+=</span> <span class="cn">0.25</span>
+        <span class="cv">reasons</span>.<span class="cf">append</span>(<span class="cs">"more than 2 pending procedures"</span>)
+    <span class="ck">elif</span> <span class="cv">pending_procedures</span> <span class="co">&gt;=</span> <span class="cn">1</span>:
+        <span class="cv">score</span> <span class="co">+=</span> <span class="cn">0.10</span>
+        <span class="cv">reasons</span>.<span class="cf">append</span>(<span class="cs">"has pending procedure"</span>)</div>
+        <div class="ann-explain"><strong>New independent if block.</strong> This is a fresh if (not elif from before), so it runs regardless of stage 1. Notice >= 1 means "one or more." This stage can add points even if stage 1 already added some.</div>
+      </div>
+
+      <div class="ann-line">
+        <div class="ann-code">    <span class="cc"># Stage 3: Balance owed</span>
+    <span class="ck">if</span> <span class="cv">balance_usd</span> <span class="co">&gt;</span> <span class="cn">500</span>:
+        <span class="cv">score</span> <span class="co">+=</span> <span class="cn">0.20</span>
+        <span class="cv">reasons</span>.<span class="cf">append</span>(<span class="cs">"balance above $500"</span>)</div>
+        <div class="ann-explain"><strong>Simple if (no elif).</strong> Only one threshold here — either they owe a lot or they don't. No elif needed when there's only one condition to check.</div>
+      </div>
+
+      <div class="ann-line">
+        <div class="ann-code">    <span class="cc"># Stage 4: X-ray age</span>
+    <span class="ck">if</span> <span class="cv">years_since_xray</span> <span class="co">&gt;</span> <span class="cn">2</span>:
+        <span class="cv">score</span> <span class="co">+=</span> <span class="cn">0.15</span>
+        <span class="cv">reasons</span>.<span class="cf">append</span>(<span class="cs">"X-ray more than 2 years old"</span>)</div>
+        <div class="ann-explain">Same simple if pattern. Each stage is independent — all four stages will be checked for every patient. Total possible additions: 0.40 + 0.25 + 0.20 + 0.15 = 1.00.</div>
+      </div>
+
+      <div class="ann-line">
+        <div class="ann-code">    <span class="cc"># Cap score at maximum 1.0</span>
+    <span class="ck">if</span> <span class="cv">score</span> <span class="co">&gt;</span> <span class="cn">1.0</span>:
+        <span class="cv">score</span> <span class="co">=</span> <span class="cn">1.0</span></div>
+        <div class="ann-explain"><strong>The cap.</strong> If all stages triggered, total = 1.00 exactly. But if numbers were slightly different they could exceed 1.0. This line prevents that. Always add this after all scoring.</div>
+      </div>
+
+      <div class="ann-line">
+        <div class="ann-code">    <span class="cc"># Handle case where no issues found</span>
+    <span class="ck">if</span> <span class="cf">len</span>(<span class="cv">reasons</span>) <span class="co">==</span> <span class="cn">0</span>:
+        <span class="cv">reasons</span>.<span class="cf">append</span>(<span class="cs">"No outreach needed; patient is current."</span>)</div>
+        <div class="ann-explain"><strong>Edge case handling.</strong> len() returns the number of items in a list. If no conditions fired, reasons is still empty []. This adds a default message so the output is always useful.</div>
+      </div>
+
+      <div class="ann-line">
+        <div class="ann-code">    <span class="cc"># Return results as a list</span>
+    <span class="ck">return</span> [<span class="cf">round</span>(<span class="cv">score</span>, <span class="cn">2</span>), <span class="cv">reasons</span>]</div>
+        <div class="ann-explain"><strong>return.</strong> Every function that produces a result needs return. round(score, 2) rounds to 2 decimal places. We return a list containing two items: the score number and the reasons list. The -> list in the function signature told us this is what we'd return.</div>
+      </div>
+
+    </div><!-- end annotated -->
+
+    <!-- WORKED EXAMPLE -->
+    <div class="sec-title">Worked Example — Ben Alder (P-102)</div>
+    <div class="worked">
+      <h4>TRACING THROUGH THE FUNCTION</h4>
+      <div class="worked-grid">
+        <div class="worked-item">18 months since cleaning → <strong>&gt;12 → score += 0.40</strong></div>
+        <div class="worked-item">3 pending procedures → <strong>&gt;2 → score += 0.25</strong></div>
+        <div class="worked-item">$850 balance → <strong>&gt;$500 → score += 0.20</strong></div>
+        <div class="worked-item">3 years since X-ray → <strong>&gt;2 → score += 0.15</strong></div>
+      </div>
+      <div class="worked-total">0.40 + 0.25 + 0.20 + 0.15 = 1.00 → capped at 1.0 ✓   reasons has 4 items ✓</div>
+    </div>
+
+    <!-- KEY CONCEPTS SUMMARY -->
+    <div class="sec-title">Key Concepts This Problem Tests</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+      <div class="card">
+        <div class="part-label">Functions</div>
+        <h3>def + @tool + return</h3>
+        <p>Every tool function needs: @tool decorator, def with typed params, docstring, and a return statement.</p>
+      </div>
+      <div class="card">
+        <div class="part-label">Conditions</div>
+        <h3>if / elif (not else!)</h3>
+        <p>Use elif (not else) when there's a softer fallback threshold. Use separate if blocks when conditions are independent.</p>
+      </div>
+      <div class="card">
+        <div class="part-label">Lists</div>
+        <h3>.append() to build reasons</h3>
+        <p>Start with an empty list []. Each time a condition fires, append() a string to it. len() checks if it's empty.</p>
+      </div>
+      <div class="card">
+        <div class="part-label">Variables</div>
+        <h3>+= to accumulate</h3>
+        <p><code class="inline-code">score += 0.40</code> is the same as <code class="inline-code">score = score + 0.40</code>. Use this to add to a running total.</p>
+      </div>
+    </div>
+
+  </div><!-- end tab-explain -->
+
+
+  <!-- ============================================================ -->
+  <!-- TAB 2: HOTEL UPGRADE SCORING -->
+  <!-- ============================================================ -->
+  <div class="tab-panel" id="tab-hotel">
+
+    <div class="sec-title" style="margin-top:2rem">Practice Problem 2</div>
+    <div class="prob-header">
+      <div class="prob-title">Hotel Guest Upgrade Priority Scorer</div>
+      <div class="prob-tag tag-hotel">Hospitality</div>
+    </div>
+
+    <div class="callout callout-key">
+      <div class="callout-icon">🏨</div>
+      <p><strong>Business context:</strong> Grand Palms Hotel has 120 rooms. The front desk manager wants an AI tool that looks at arriving guests and scores which ones should be offered a complimentary room upgrade. Your job is to build the scoring tool.</p>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="sec-title">Step 1 — List Variables</div>
+    <table class="var-table">
+      <thead><tr><th>Variable</th><th>Type</th><th>What it means</th></tr></thead>
+      <tbody>
+        <tr><td><code>nights_staying</code></td><td><span class="type-badge t-int">int</span></td><td>How many nights the guest is booked</td></tr>
+        <tr><td><code>loyalty_years</code></td><td><span class="type-badge t-int">int</span></td><td>Years enrolled in the loyalty program</td></tr>
+        <tr><td><code>total_spent_usd</code></td><td><span class="type-badge t-float">float</span></td><td>Lifetime spending at the hotel</td></tr>
+        <tr><td><code>days_since_last_stay</code></td><td><span class="type-badge t-int">int</span></td><td>How many days since their last visit</td></tr>
+        <tr><td><code>score</code></td><td><span class="type-badge t-float">float</span></td><td>Running upgrade priority score (0.0–1.0)</td></tr>
+        <tr><td><code>reasons</code></td><td><span class="type-badge t-list">list</span></td><td>List of reason strings</td></tr>
+      </tbody>
+    </table>
+
+    <!-- STEP 2 -->
+    <div class="sec-title">Step 2 — Scoring Logic (Diagram)</div>
+    <table class="score-table">
+      <thead><tr><th>Condition</th><th>Add to Score</th><th>Reason String</th></tr></thead>
+      <tbody>
+        <tr><td>nights_staying &gt;= 5</td><td class="add add-high">+0.35</td><td>"long stay of 5+ nights"</td></tr>
+        <tr><td>nights_staying &gt;= 2 (elif)</td><td class="add add-med">+0.15</td><td>"multi-night stay"</td></tr>
+        <tr><td>loyalty_years &gt;= 5</td><td class="add add-high">+0.30</td><td>"loyal member for 5+ years"</td></tr>
+        <tr><td>loyalty_years &gt;= 2 (elif)</td><td class="add add-med">+0.15</td><td>"established loyalty member"</td></tr>
+        <tr><td>total_spent_usd &gt; 2000</td><td class="add add-med">+0.25</td><td>"high lifetime spend above $2000"</td></tr>
+        <tr><td>days_since_last_stay &gt; 365</td><td class="add add-low">+0.10</td><td>"returning guest after 1+ year absence"</td></tr>
+        <tr><td>score &gt; 1.0</td><td class="add">cap at 1.0</td><td>—</td></tr>
+      </tbody>
+    </table>
+
+    <!-- STEP 3 — TRY IT YOURSELF -->
+    <div class="sec-title">Step 3 — Try Writing the Code Yourself First</div>
+    <div class="callout callout-warn">
+      <div class="callout-icon">✏️</div>
+      <p><strong>Exam strategy:</strong> Cover the answer below and write the function on paper using the table above. Then reveal the answer to check. This is exactly what exam day will feel like.</p>
+    </div>
+
+    <div class="answer-reveal">
+      <div class="reveal-header">
+        Full Solution Code
+        <button class="toggle-btn" onclick="toggleReveal(this)">Show Answer</button>
+      </div>
+      <div class="reveal-body">
+        <div class="code-block"><span class="ck">from</span> langchain.tools <span class="ck">import</span> <span class="cf">tool</span>
+
+<span class="cd">@tool</span>
+<span class="ck">def</span> <span class="cf">compute_guest_upgrade_priority</span>(
+    <span class="cv">nights_staying</span>: <span class="cf">int</span>,
+    <span class="cv">loyalty_years</span>: <span class="cf">int</span>,
+    <span class="cv">total_spent_usd</span>: <span class="cf">float</span>,
+    <span class="cv">days_since_last_stay</span>: <span class="cf">int</span>) -> <span class="cf">list</span>:
+    <span class="cs">"""Return a list with upgrade priority score (0.0-1.0) and reasons."""</span>
+
+    <span class="cc"># Initialize score and reasons</span>
+    <span class="cv">score</span> <span class="co">=</span> <span class="cn">0.0</span>
+    <span class="cv">reasons</span> <span class="co">=</span> []
+
+    <span class="cc"># Stage 1: Length of stay</span>
+    <span class="ck">if</span> <span class="cv">nights_staying</span> <span class="co">&gt;=</span> <span class="cn">5</span>:
+        <span class="cv">score</span> <span class="co">+=</span> <span class="cn">0.35</span>
+        <span class="cv">reasons</span>.<span class="cf">append</span>(<span class="cs">"long stay of 5+ nights"</span>)
+    <span class="ck">elif</span> <span class="cv">nights_staying</span> <span class="co">&gt;=</span> <span class="cn">2</span>:
+        <span class="cv">score</span> <span class="co">+=</span> <span class="cn">0.15</span>
+        <span class="cv">reasons</span>.<span class="cf">append</span>(<span class="cs">"multi-night stay"</span>)
+
+    <span class="cc"># Stage 2: Loyalty program tenure</span>
+    <span class="ck">if</span> <span class="cv">loyalty_years</span> <span class="co">&gt;=</span> <span class="cn">5</span>:
+        <span class="cv">score</span> <span class="co">+=</span> <span class="cn">0.30</span>
+        <span class="cv">reasons</span>.<span class="cf">append</span>(<span class="cs">"loyal member for 5+ years"</span>)
+    <span class="ck">elif</span> <span class="cv">loyalty_years</span> <span class="co">&gt;=</span> <span class="cn">2</span>:
+        <span class="cv">score</span> <span class="co">+=</span> <span class="cn">0.15</span>
+        <span class="cv">reasons</span>.<span class="cf">append</span>(<span class="cs">"established loyalty member"</span>)
+
+    <span class="cc"># Stage 3: Lifetime spending</span>
+    <span class="ck">if</span> <span class="cv">total_spent_usd</span> <span class="co">&gt;</span> <span class="cn">2000</span>:
+        <span class="cv">score</span> <span class="co">+=</span> <span class="cn">0.25</span>
+        <span class="cv">reasons</span>.<span class="cf">append</span>(<span class="cs">"high lifetime spend above $2000"</span>)
+
+    <span class="cc"># Stage 4: Returning guest (win-back)</span>
+    <span class="ck">if</span> <span class="cv">days_since_last_stay</span> <span class="co">&gt;</span> <span class="cn">365</span>:
+        <span class="cv">score</span> <span class="co">+=</span> <span class="cn">0.10</span>
+        <span class="cv">reasons</span>.<span class="cf">append</span>(<span class="cs">"returning guest after 1+ year absence"</span>)
+
+    <span class="cc"># Cap score at 1.0</span>
+    <span class="ck">if</span> <span class="cv">score</span> <span class="co">&gt;</span> <span class="cn">1.0</span>:
+        <span class="cv">score</span> <span class="co">=</span> <span class="cn">1.0</span>
+
+    <span class="cc"># Handle no conditions triggered</span>
+    <span class="ck">if</span> <span class="cf">len</span>(<span class="cv">reasons</span>) <span class="co">==</span> <span class="cn">0</span>:
+        <span class="cv">reasons</span>.<span class="cf">append</span>(<span class="cs">"Standard guest; no upgrade recommended."</span>)
+
+    <span class="cc"># Return score and reasons</span>
+    <span class="ck">return</span> [<span class="cf">round</span>(<span class="cv">score</span>, <span class="cn">2</span>), <span class="cv">reasons</span>]</div>
+      </div>
+    </div>
+
+    <!-- WORKED EXAMPLE -->
+    <div class="sec-title">Worked Example — Guest: Maria Chen</div>
+    <div class="worked">
+      <h4>TRACE THROUGH THE FUNCTION</h4>
+      <div class="worked-grid">
+        <div class="worked-item">7 nights staying → <strong>≥5 → +0.35</strong></div>
+        <div class="worked-item">6 loyalty years → <strong>≥5 → +0.30</strong></div>
+        <div class="worked-item">$2,400 lifetime spend → <strong>&gt;$2000 → +0.25</strong></div>
+        <div class="worked-item">40 days since last stay → <strong>NOT &gt;365 → +0.00</strong></div>
+      </div>
+      <div class="worked-total">0.35 + 0.30 + 0.25 = 0.90 → score = 0.90   reasons has 3 items ✓</div>
+    </div>
+
+    <div class="callout callout-tip">
+      <div class="callout-icon">💡</div>
+      <p><strong>Notice:</strong> Not all conditions have to fire. Maria's recent visit meant Stage 4 added nothing. This is fine — independent if statements just skip when their condition is False.</p>
+    </div>
+
+  </div><!-- end tab-hotel -->
+
+
+  <!-- ============================================================ -->
+  <!-- TAB 3: EMPLOYEE BONUS CALCULATOR -->
+  <!-- ============================================================ -->
+  <div class="tab-panel" id="tab-hr">
+
+    <div class="sec-title" style="margin-top:2rem">Practice Problem 3</div>
+    <div class="prob-header">
+      <div class="prob-title">Employee Bonus Eligibility Scorer</div>
+      <div class="prob-tag tag-hr">Human Resources</div>
+    </div>
+
+    <div class="callout callout-key">
+      <div class="callout-icon">👔</div>
+      <p><strong>Business context:</strong> Meridian Consulting wants an AI tool to score each employee's eligibility for an end-of-year bonus. The tool looks at performance metrics and returns a bonus score plus the reasons that drove it.</p>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="sec-title">Step 1 — List Variables</div>
+    <table class="var-table">
+      <thead><tr><th>Variable</th><th>Type</th><th>What it means</th></tr></thead>
+      <tbody>
+        <tr><td><code>performance_rating</code></td><td><span class="type-badge t-float">float</span></td><td>Annual review score (1.0 to 5.0)</td></tr>
+        <tr><td><code>projects_completed</code></td><td><span class="type-badge t-int">int</span></td><td>Number of projects finished on time</td></tr>
+        <tr><td><code>days_absent</code></td><td><span class="type-badge t-int">int</span></td><td>Unexcused absences this year</td></tr>
+        <tr><td><code>years_at_company</code></td><td><span class="type-badge t-int">int</span></td><td>Years the employee has been with the company</td></tr>
+        <tr><td><code>score</code></td><td><span class="type-badge t-float">float</span></td><td>Running bonus eligibility score (0.0–1.0)</td></tr>
+        <tr><td><code>reasons</code></td><td><span class="type-badge t-list">list</span></td><td>List of reason strings</td></tr>
+      </tbody>
+    </table>
+
+    <!-- STEP 2 -->
+    <div class="sec-title">Step 2 — Scoring Logic</div>
+    <table class="score-table">
+      <thead><tr><th>Condition</th><th>Add to Score</th><th>Reason String</th></tr></thead>
+      <tbody>
+        <tr><td>performance_rating &gt;= 4.5</td><td class="add add-high">+0.40</td><td>"outstanding performance rating"</td></tr>
+        <tr><td>performance_rating &gt;= 3.5 (elif)</td><td class="add add-med">+0.20</td><td>"solid performance rating"</td></tr>
+        <tr><td>projects_completed &gt;= 5</td><td class="add add-high">+0.30</td><td>"completed 5 or more projects on time"</td></tr>
+        <tr><td>projects_completed &gt;= 2 (elif)</td><td class="add add-med">+0.15</td><td>"completed multiple projects"</td></tr>
+        <tr><td>days_absent == 0</td><td class="add add-low">+0.15</td><td>"perfect attendance"</td></tr>
+        <tr><td>years_at_company &gt;= 3</td><td class="add add-low">+0.15</td><td>"tenured employee (3+ years)"</td></tr>
+        <tr><td>score &gt; 1.0</td><td class="add">cap at 1.0</td><td>—</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout callout-warn">
+      <div class="callout-icon">⚠️</div>
+      <p><strong>Watch out!</strong> The attendance condition uses <span class="inline-code">==</span> (equals exactly zero), not <span class="inline-code">&gt;</span> or <span class="inline-code">&lt;</span>. This is a common variation — be ready to use any comparison operator.</p>
+    </div>
+
+    <div class="sec-title">Step 3 — Try It Yourself, Then Reveal</div>
+
+    <div class="answer-reveal">
+      <div class="reveal-header">
+        Full Solution Code
+        <button class="toggle-btn" onclick="toggleReveal(this)">Show Answer</button>
+      </div>
+      <div class="reveal-body">
+        <div class="code-block"><span class="ck">from</span> langchain.tools <span class="ck">import</span> <span class="cf">tool</span>
+
+<span class="cd">@tool</span>
+<span class="ck">def</span> <span class="cf">compute_bonus_eligibility</span>(
+    <span class="cv">performance_rating</span>: <span class="cf">float</span>,
+    <span class="cv">projects_completed</span>: <span class="cf">int</span>,
+    <span class="cv">days_absent</span>: <span class="cf">int</span>,
+    <span class="cv">years_at_company</span>: <span class="cf">int</span>) -> <span class="cf">list</span>:
+    <span class="cs">"""Return a list with bonus eligibility score (0.0-1.0) and reasons."""</span>
+
+    <span class="cc"># Initialize score and reasons</span>
+    <span class="cv">score</span> <span class="co">=</span> <span class="cn">0.0</span>
+    <span class="cv">reasons</span> <span class="co">=</span> []
+
+    <span class="cc"># Stage 1: Performance rating</span>
+    <span class="ck">if</span> <span class="cv">performance_rating</span> <span class="co">&gt;=</span> <span class="cn">4.5</span>:
+        <span class="cv">score</span> <span class="co">+=</span> <span class="cn">0.40</span>
+        <span class="cv">reasons</span>.<span class="cf">append</span>(<span class="cs">"outstanding performance rating"</span>)
+    <span class="ck">elif</span> <span class="cv">performance_rating</span> <span class="co">&gt;=</span> <span class="cn">3.5</span>:
+        <span class="cv">score</span> <span class="co">+=</span> <span class="cn">0.20</span>
+        <span class="cv">reasons</span>.<span class="cf">append</span>(<span class="cs">"solid performance rating"</span>)
+
+    <span class="cc"># Stage 2: Projects completed on time</span>
+    <span class="ck">if</span> <span class="cv">projects_completed</span> <span class="co">&gt;=</span> <span class="cn">5</span>:
+        <span class="cv">score</span> <span class="co">+=</span> <span class="cn">0.30</span>
+        <span class="cv">reasons</span>.<span class="cf">append</span>(<span class="cs">"completed 5 or more projects on time"</span>)
+    <span class="ck">elif</span> <span class="cv">projects_completed</span> <span class="co">&gt;=</span> <span class="cn">2</span>:
+        <span class="cv">score</span> <span class="co">+=</span> <span class="cn">0.15</span>
+        <span class="cv">reasons</span>.<span class="cf">append</span>(<span class="cs">"completed multiple projects"</span>)
+
+    <span class="cc"># Stage 3: Attendance (perfect = zero absences)</span>
+    <span class="ck">if</span> <span class="cv">days_absent</span> <span class="co">==</span> <span class="cn">0</span>:
+        <span class="cv">score</span> <span class="co">+=</span> <span class="cn">0.15</span>
+        <span class="cv">reasons</span>.<span class="cf">append</span>(<span class="cs">"perfect attendance"</span>)
+
+    <span class="cc"># Stage 4: Company tenure</span>
+    <span class="ck">if</span> <span class="cv">years_at_company</span> <span class="co">&gt;=</span> <span class="cn">3</span>:
+        <span class="cv">score</span> <span class="co">+=</span> <span class="cn">0.15</span>
+        <span class="cv">reasons</span>.<span class="cf">append</span>(<span class="cs">"tenured employee (3+ years)"</span>)
+
+    <span class="cc"># Cap score at 1.0</span>
+    <span class="ck">if</span> <span class="cv">score</span> <span class="co">&gt;</span> <span class="cn">1.0</span>:
+        <span class="cv">score</span> <span class="co">=</span> <span class="cn">1.0</span>
+
+    <span class="cc"># Handle no conditions triggered</span>
+    <span class="ck">if</span> <span class="cf">len</span>(<span class="cv">reasons</span>) <span class="co">==</span> <span class="cn">0</span>:
+        <span class="cv">reasons</span>.<span class="cf">append</span>(<span class="cs">"Does not meet bonus criteria at this time."</span>)
+
+    <span class="cc"># Return score and reasons</span>
+    <span class="ck">return</span> [<span class="cf">round</span>(<span class="cv">score</span>, <span class="cn">2</span>), <span class="cv">reasons</span>]</div>
+      </div>
+    </div>
+
+    <div class="sec-title">Worked Example — Employee: Jordan Park</div>
+    <div class="worked">
+      <h4>TRACE THROUGH THE FUNCTION</h4>
+      <div class="worked-grid">
+        <div class="worked-item">Performance: 4.8 → <strong>≥4.5 → +0.40</strong></div>
+        <div class="worked-item">Projects: 6 → <strong>≥5 → +0.30</strong></div>
+        <div class="worked-item">Absent days: 2 → <strong>NOT ==0 → +0.00</strong></div>
+        <div class="worked-item">Years: 4 → <strong>≥3 → +0.15</strong></div>
+      </div>
+      <div class="worked-total">0.40 + 0.30 + 0.00 + 0.15 = 0.85   reasons has 3 items ✓</div>
+    </div>
+
+  </div><!-- end tab-hr -->
+
+
+  <!-- ============================================================ -->
+  <!-- TAB 4: RETAIL REORDER ALERT -->
+  <!-- ============================================================ -->
+  <div class="tab-panel" id="tab-retail">
+
+    <div class="sec-title" style="margin-top:2rem">Practice Problem 4</div>
+    <div class="prob-header">
+      <div class="prob-title">Retail Inventory Reorder Alert Scorer</div>
+      <div class="prob-tag tag-retail">Retail / Supply Chain</div>
+    </div>
+
+    <div class="callout callout-key">
+      <div class="callout-icon">📦</div>
+      <p><strong>Business context:</strong> QuickMart is a regional grocery chain with 300 SKUs. The inventory manager wants an AI tool to scan each product and score how urgently it needs to be reordered, so the purchasing team can focus on the most critical items first.</p>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="sec-title">Step 1 — List Variables</div>
+    <table class="var-table">
+      <thead><tr><th>Variable</th><th>Type</th><th>What it means</th></tr></thead>
+      <tbody>
+        <tr><td><code>units_in_stock</code></td><td><span class="type-badge t-int">int</span></td><td>How many units currently on the shelf</td></tr>
+        <tr><td><code>days_until_expiry</code></td><td><span class="type-badge t-int">int</span></td><td>Days until the current stock expires</td></tr>
+        <tr><td><code>avg_daily_sales</code></td><td><span class="type-badge t-float">float</span></td><td>Average units sold per day</td></tr>
+        <tr><td><code>days_since_last_order</code></td><td><span class="type-badge t-int">int</span></td><td>Days since the last reorder was placed</td></tr>
+        <tr><td><code>score</code></td><td><span class="type-badge t-float">float</span></td><td>Running reorder urgency score (0.0–1.0)</td></tr>
+        <tr><td><code>reasons</code></td><td><span class="type-badge t-list">list</span></td><td>List of reason strings</td></tr>
+      </tbody>
+    </table>
+
+    <!-- STEP 2 -->
+    <div class="sec-title">Step 2 — Scoring Logic</div>
+    <table class="score-table">
+      <thead><tr><th>Condition</th><th>Add to Score</th><th>Reason String</th></tr></thead>
+      <tbody>
+        <tr><td>units_in_stock &lt; 10</td><td class="add add-high">+0.40</td><td>"critically low stock (under 10 units)"</td></tr>
+        <tr><td>units_in_stock &lt; 25 (elif)</td><td class="add add-med">+0.20</td><td>"stock running low (under 25 units)"</td></tr>
+        <tr><td>days_until_expiry &lt; 7</td><td class="add add-high">+0.30</td><td>"stock expires within 7 days"</td></tr>
+        <tr><td>days_until_expiry &lt; 14 (elif)</td><td class="add add-med">+0.15</td><td>"stock expires within 2 weeks"</td></tr>
+        <tr><td>avg_daily_sales &gt; 20</td><td class="add add-med">+0.20</td><td>"high-velocity product (20+ sold/day)"</td></tr>
+        <tr><td>days_since_last_order &gt; 30</td><td class="add add-low">+0.10</td><td>"no order placed in 30+ days"</td></tr>
+        <tr><td>score &gt; 1.0</td><td class="add">cap at 1.0</td><td>—</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout callout-warn">
+      <div class="callout-icon">⚠️</div>
+      <p><strong>New operator!</strong> This problem uses <span class="inline-code">&lt;</span> (less than) for the first two stages instead of <span class="inline-code">&gt;</span>. The logic is reversed — low stock is BAD (raises score). Same structure, just flip the operator.</p>
+    </div>
+
+    <div class="sec-title">Step 3 — Try It Yourself, Then Reveal</div>
+
+    <div class="answer-reveal">
+      <div class="reveal-header">
+        Full Solution Code
+        <button class="toggle-btn" onclick="toggleReveal(this)">Show Answer</button>
+      </div>
+      <div class="reveal-body">
+        <div class="code-block"><span class="ck">from</span> langchain.tools <span class="ck">import</span> <span class="cf">tool</span>
+
+<span class="cd">@tool</span>
+<span class="ck">def</span> <span class="cf">compute_reorder_urgency</span>(
+    <span class="cv">units_in_stock</span>: <span class="cf">int</span>,
+    <span class="cv">days_until_expiry</span>: <span class="cf">int</span>,
+    <span class="cv">avg_daily_sales</span>: <span class="cf">float</span>,
+    <span class="cv">days_since_last_order</span>: <span class="cf">int</span>) -> <span class="cf">list</span>:
+    <span class="cs">"""Return a list with reorder urgency score (0.0-1.0) and reasons."""</span>
+
+    <span class="cc"># Initialize score and reasons</span>
+    <span class="cv">score</span> <span class="co">=</span> <span class="cn">0.0</span>
+    <span class="cv">reasons</span> <span class="co">=</span> []
+
+    <span class="cc"># Stage 1: Current stock level (lower = more urgent)</span>
+    <span class="ck">if</span> <span class="cv">units_in_stock</span> <span class="co">&lt;</span> <span class="cn">10</span>:
+        <span class="cv">score</span> <span class="co">+=</span> <span class="cn">0.40</span>
+        <span class="cv">reasons</span>.<span class="cf">append</span>(<span class="cs">"critically low stock (under 10 units)"</span>)
+    <span class="ck">elif</span> <span class="cv">units_in_stock</span> <span class="co">&lt;</span> <span class="cn">25</span>:
+        <span class="cv">score</span> <span class="co">+=</span> <span class="cn">0.20</span>
+        <span class="cv">reasons</span>.<span class="cf">append</span>(<span class="cs">"stock running low (under 25 units)"</span>)
+
+    <span class="cc"># Stage 2: Days until expiry</span>
+    <span class="ck">if</span> <span class="cv">days_until_expiry</span> <span class="co">&lt;</span> <span class="cn">7</span>:
+        <span class="cv">score</span> <span class="co">+=</span> <span class="cn">0.30</span>
+        <span class="cv">reasons</span>.<span class="cf">append</span>(<span class="cs">"stock expires within 7 days"</span>)
+    <span class="ck">elif</span> <span class="cv">days_until_expiry</span> <span class="co">&lt;</span> <span class="cn">14</span>:
+        <span class="cv">score</span> <span class="co">+=</span> <span class="cn">0.15</span>
+        <span class="cv">reasons</span>.<span class="cf">append</span>(<span class="cs">"stock expires within 2 weeks"</span>)
+
+    <span class="cc"># Stage 3: Sales velocity</span>
+    <span class="ck">if</span> <span class="cv">avg_daily_sales</span> <span class="co">&gt;</span> <span class="cn">20</span>:
+        <span class="cv">score</span> <span class="co">+=</span> <span class="cn">0.20</span>
+        <span class="cv">reasons</span>.<span class="cf">append</span>(<span class="cs">"high-velocity product (20+ sold/day)"</span>)
+
+    <span class="cc"># Stage 4: Time since last order</span>
+    <span class="ck">if</span> <span class="cv">days_since_last_order</span> <span class="co">&gt;</span> <span class="cn">30</span>:
+        <span class="cv">score</span> <span class="co">+=</span> <span class="cn">0.10</span>
+        <span class="cv">reasons</span>.<span class="cf">append</span>(<span class="cs">"no order placed in 30+ days"</span>)
+
+    <span class="cc"># Cap score at 1.0</span>
+    <span class="ck">if</span> <span class="cv">score</span> <span class="co">&gt;</span> <span class="cn">1.0</span>:
+        <span class="cv">score</span> <span class="co">=</span> <span class="cn">1.0</span>
+
+    <span class="cc"># Handle no conditions triggered</span>
+    <span class="ck">if</span> <span class="cf">len</span>(<span class="cv">reasons</span>) <span class="co">==</span> <span class="cn">0</span>:
+        <span class="cv">reasons</span>.<span class="cf">append</span>(<span class="cs">"Stock levels are healthy; no reorder needed."</span>)
+
+    <span class="cc"># Return score and reasons</span>
+    <span class="ck">return</span> [<span class="cf">round</span>(<span class="cv">score</span>, <span class="cn">2</span>), <span class="cv">reasons</span>]</div>
+      </div>
+    </div>
+
+    <div class="sec-title">Worked Example — Product: Whole Milk (SKU-044)</div>
+    <div class="worked">
+      <h4>TRACE THROUGH THE FUNCTION</h4>
+      <div class="worked-grid">
+        <div class="worked-item">Units in stock: 6 → <strong>&lt;10 → +0.40</strong></div>
+        <div class="worked-item">Days until expiry: 5 → <strong>&lt;7 → +0.30</strong></div>
+        <div class="worked-item">Avg daily sales: 35 → <strong>&gt;20 → +0.20</strong></div>
+        <div class="worked-item">Days since last order: 14 → <strong>NOT &gt;30 → +0.00</strong></div>
+      </div>
+      <div class="worked-total">0.40 + 0.30 + 0.20 + 0.00 = 0.90   reasons has 3 items ✓</div>
+    </div>
+
+    <!-- MASTER CHECKLIST -->
+    <div class="sec-title">Master Checklist — Every Coding Problem</div>
+    <div class="card" style="border-left: 3px solid var(--accent);">
+      <div class="part-label">Use this on exam day</div>
+      <h3 style="margin-bottom:1rem">Before you write a single line of code, do these 3 things:</h3>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num" style="background:rgba(200,75,47,0.1); color:var(--accent);">1</div>
+          <div class="step-body">
+            <h4>List every variable with its type</h4>
+            <p>Name, type (int/float/str/list), and starting value. For scorers: score = 0.0 and reasons = [].</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num" style="background:rgba(37,99,235,0.1); color:var(--accent2);">2</div>
+          <div class="step-body">
+            <h4>Draw the scoring logic as a table or diagram</h4>
+            <p>Write: condition → amount → reason string. This becomes your if/elif roadmap.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num" style="background:rgba(5,150,105,0.1); color:var(--accent3);">3</div>
+          <div class="step-body">
+            <h4>Code using this skeleton every time:</h4>
+            <p>@tool → def → docstring → score=0.0 → reasons=[] → if/elif stages → cap at 1.0 → len check → return</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout callout-tip">
+      <div class="callout-icon">🎯</div>
+      <p><strong>The secret pattern:</strong> Every problem on this exam that asks you to build a scoring tool will follow the exact same skeleton. The only things that change are the variable names, the thresholds, and the amounts added. Once you know the skeleton cold, you can solve any version.</p>
+    </div>
+
+  </div><!-- end tab-retail -->
+
+  <div class="footer">ATBA Coding Practice Guide — You've Got This ✦</div>
+
+</div><!-- end container -->
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.tab-btn').forEach((b, i) => {
+      b.classList.toggle('active', b.getAttribute('onclick').includes(id));
+    });
+    document.querySelectorAll('.tab-panel').forEach(p => {
+      p.classList.toggle('active', p.id === 'tab-' + id);
+    });
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  function toggleReveal(btn) {
+    const body = btn.closest('.answer-reveal').querySelector('.reveal-body');
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    btn.textContent = isOpen ? 'Show Answer' : 'Hide Answer';
+  }
+</script>
+</body>
+</html>
